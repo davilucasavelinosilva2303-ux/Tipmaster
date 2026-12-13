@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TipMaster - Calculadora de Gorjetas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>TipMaster</h1>
+        <p>Calculadora de Gorjetas</p>
+
+        <form method="POST" action="/">
+
+            <label>Valor da Conta (R$):</label>
+            <input type="number" step="0.01" name="valor_conta" value="{{ valor_conta }}" required>
+
+            <label>Porcentagem (%):</label>
+            <div class="botoes">
+                <button type="button" onclick="porcentagem.value=5">5%</button>
+                <button type="button" onclick="porcentagem.value=10">10%</button>
+                <button type="button" onclick="porcentagem.value=15">15%</button>
+                <button type="button" onclick="porcentagem.value=20">20%</button>
+            </div>
+            <input type="number" step="0.1" id="porcentagem" name="porcentagem" value="{{ porcentagem }}" required>
+
+            <label>Número de Pessoas:</label>
+            <input type="number" min="1" name="pessoas" value="{{ pessoas or 1 }}" required>
+
+            <div class="acoes">
+                <button type="submit" class="btn-calcular">Calcular</button>
+                <a href="/" class="btn-limpar">Limpar</a>
+            </div>
+
+        </form>
+
+        {% if resultado %}
+        <div class="resultado">
+            <p>Gorjeta: <strong>R$ {{ resultado.gorjeta }}</strong></p>
+            <p>Total: <strong>R$ {{ resultado.total }}</strong></p>
+            <p>Por pessoa: <strong>R$ {{ resultado.por_pessoa }}</strong></p>
+        </div>
+        {% endif %}
+
+    </div>
+
+</body>
+
+</html>
